@@ -1,0 +1,114 @@
+CREATE TABLE raw.olist_customers (
+	customer_id TEXT PRIMARY KEY,
+	customer_unique_id TEXT,
+	customer_zip_code_prefix INT,
+	customer_city TEXT,
+	customer_state TEXT
+);
+
+CREATE TABLE raw.olist_orders (
+	oreder_id TEXT PRIMARY KEY,
+	customer_id TEXT,
+	order_status TEXT,
+	order_purchase_timestamp TIMESTAMP,
+	order_approved_at TIMESTAMP,
+	order_delivered_carrier_date TIMESTAMP,
+	order_delivered_customer_date TIMESTAMP,
+	order_estimated_delivery_date TIMESTAMP
+);
+
+CREATE TABLE raw.olist_order_items (
+	order_id TEXT,
+	order_item_id INT,
+	product_id TEXT,
+	seller_id TEXT,
+	shipping_limit_date TIMESTAMP,
+	price NUMERIC,
+	freight_value NUMERIC,
+	PRIMARY KEY (order_id, order_item_id)
+);
+
+CREATE TABLE raw.olist_order_payments (
+	order_id TEXT,
+	payment_sequential INT,
+	payment_type TEXT,
+	payment_installments INT,
+	payment_value NUMERIC
+);
+
+CREATE TABLE raw.olist_products (
+	product_id TEXT PRIMARY KEY,
+	product_category_name TEXT,
+	product_name_lenght INT,
+	product_description_lenght INT,
+	product_photos_qty INT,
+	product_weight_g INT,
+	product_length_cm INT,
+	product_height_cm INT,
+	product_width_cm INT
+);
+
+CREATE TABLE raw.olist_sellers (
+	seller_id TEXT PRIMARY KEY,
+	seller_zip_code_prefix INT,
+	seller_city TEXT,
+	seller_state TEXT
+);
+
+CREATE TABLE raw.olist_order_reviews (
+	review_id TEXT,
+	order_id TEXT,
+	review_score INT,
+	review_comment_title TEXT,
+	review_comment_message TEXT,
+	review_creation_date TIMESTAMP,
+	review_answer_timestamp TIMESTAMP
+);
+
+CREATE TABLE raw.olist_geolocation (
+	geolocation_zip_code_prefix INT,
+	geolocation_lat NUMERIC,
+	geolocation_lng NUMERIC,
+	geolocation_city TEXT,
+	geolocation_state TEXT
+);
+
+COPY raw.olist_customers
+FROM 'D:\sql\olist_data_warehouse\data\olist_customers_dataset.csv'
+DELIMITER ','
+CSV HEADER;
+
+COPY raw.olist_orders
+FROM 'D:\sql\olist_data_warehouse\data\olist_orders_dataset.csv'
+DELIMITER ','
+CSV HEADER;
+
+COPY raw.olist_order_items
+FROM 'D:\sql\olist_data_warehouse\data\olist_order_items_dataset.csv'
+DELIMITER ','
+CSV HEADER;
+
+COPY raw.olist_order_payments
+FROM 'D:\sql\olist_data_warehouse\data\olist_order_payments_dataset.csv'
+DELIMITER ','
+CSV HEADER;
+
+COPY raw.olist_products
+FROM 'D:\sql\olist_data_warehouse\data\olist_products_dataset.csv'
+DELIMITER ','
+CSV HEADER;
+
+COPY raw.olist_sellers
+FROM 'D:\sql\olist_data_warehouse\data\olist_sellers_dataset.csv'
+DELIMITER ','
+CSV HEADER;
+
+COPY raw.olist_order_reviews
+FROM 'D:\sql\olist_data_warehouse\data\olist_order_reviews_dataset.csv'
+DELIMITER ','
+CSV HEADER;
+
+COPY raw.olist_geolocation
+FROM 'D:\sql\olist_data_warehouse\data\olist_geolocation_dataset.csv'
+DELIMITER ','
+CSV HEADER;
