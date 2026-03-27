@@ -40,6 +40,7 @@ FROM raw.olist_customers c;
 CREATE VIEW analytics.vw_order_items AS
 SELECT
   	oi.order_id,
+	oi.order_item_id,
   	oi.product_id,
   	oi.seller_id,
   	oi.price,
